@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Pacifico&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+
+            font-family: 'Montserrat', sans-serif;
+
+            background:
+                radial-gradient(circle at 10% 20%, #ff6ec7 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, #6c63ff 0%, transparent 25%),
+                linear-gradient(135deg, #09001f, #170b3b, #050014);
+
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.5;
+            animation: float 8s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #ff3cac;
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            background: #00dbde;
+            bottom: -80px;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(70px, 50px) scale(1.3);
+            }
+        }
+
+
+        /* Registration Card */
+
+        .registration-card {
+            width: 100%;
+            max-width: 550px;
+
+            padding: 35px 40px;
+
+            border-radius: 25px;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+            animation: cardAppear 1s ease forwards;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* Heading */
+
+        h1 {
+            text-align: center;
+
+            font-family: 'Cinzel', serif;
+
+            font-size: 32px;
+
+            letter-spacing: 3px;
+
+            color: white;
+
+            margin-bottom: 25px;
+
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, 0.5),
+                0 0 25px #ff3cac;
+
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+
+            from {
+                text-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.4),
+                    0 0 15px #ff3cac;
+            }
+
+            to {
+                text-shadow:
+                    0 0 15px white,
+                    0 0 30px #00dbde;
+            }
+        }
+
+
+        /* Form Group */
+
+        .form-group {
+            margin-bottom: 14px;
+
+            animation: slideIn 0.7s ease forwards;
+
+            opacity: 0;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .form-group:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .form-group:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .form-group:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+
+        .form-group:nth-child(8) {
+            animation-delay: 0.7s;
+        }
+
+        .form-group:nth-child(9) {
+            animation-delay: 0.8s;
+        }
+
+        .form-group:nth-child(10) {
+            animation-delay: 0.9s;
+        }
+
+        @keyframes slideIn {
+
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        /* Labels */
+
+        label {
+            display: block;
+
+            font-family: 'Pacifico', cursive;
+
+            font-size: 13px;
+
+            color: #ffffff;
+
+            margin-bottom: 5px;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        /* Inputs */
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            color: white;
+
+            font-family: 'Montserrat', sans-serif;
+
+            border-radius: 9px;
+
+            transition:
+                0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+        }
+
+
+        input,
+        select {
+
+            height: 40px;
+
+            padding: 0 12px;
+
+        }
+
+
+        textarea {
+
+            height: 65px;
+
+            padding: 10px 12px;
+
+            resize: none;
+
+        }
+
+
+        input::placeholder,
+        textarea::placeholder {
+
+            color: rgba(255, 255, 255, 0.55);
+
+        }
+
+
+        /* Focus Animation */
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #00dbde;
+
+            background: rgba(255, 255, 255, 0.16);
+
+            box-shadow:
+                0 0 0 3px rgba(0, 219, 222, 0.12),
+                0 0 20px rgba(0, 219, 222, 0.35);
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* Select */
+
+        select {
+
+            cursor: pointer;
+
+        }
+
+        select option {
+
+            background: #17102f;
+
+            color: white;
+
+        }
+
+
+        /* Phone Section */
+
+        .phone-row {
+
+            display: flex;
+
+            width: 100%;
+
+        }
+
+
+        .country-code {
+
+            width: 105px;
+
+            flex-shrink: 0;
+
+            border-radius: 9px 0 0 9px;
+
+            border-right: none;
+
+        }
+
+
+        .phone-number {
+
+            flex: 1;
+
+            border-radius: 0 9px 9px 0;
+
+        }
+
+
+        .phone-row:focus-within {
+
+            box-shadow:
+                0 0 20px rgba(255, 60, 172, 0.35);
+
+            border-radius: 9px;
+
+        }
+
+
+        /* Gender */
+
+        .gender-row {
+
+            display: flex;
+
+            gap: 20px;
+
+            align-items: center;
+
+            height: 40px;
+
+        }
+
+
+        .gender-option {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: white;
+
+            font-family: 'Montserrat', sans-serif;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+        }
+
+
+        .gender-option input {
+
+            width: 15px;
+
+            height: 15px;
+
+            accent-color: #ff3cac;
+
+            cursor: pointer;
+
+        }
+
+
+        /* Submit Button */
+
+        .submit-btn {
+
+            width: 100%;
+
+            height: 45px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-family: 'Cinzel', serif;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            background:
+                linear-gradient(90deg,
+                    #ff3cac,
+                    #784ba0,
+                    #2b86c5);
+
+            background-size: 200% auto;
+
+            box-shadow:
+                0 8px 25px rgba(255, 60, 172, 0.35);
+
+            transition: 0.4s ease;
+
+            animation:
+                buttonAppear 1s ease 1.2s forwards,
+                gradientMove 4s infinite linear;
+
+            opacity: 0;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        @keyframes buttonAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @keyframes gradientMove {
+
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+
+        .submit-btn:hover {
+
+            transform: translateY(-4px) scale(1.02);
+
+            box-shadow:
+                0 12px 35px rgba(0, 219, 222, 0.45),
+                0 0 20px rgba(255, 60, 172, 0.35);
+
+        }
+
+
+        .submit-btn:active {
+
+            transform: scale(0.96);
+
+        }
+
+
+        /* Button Shine */
+
+        .submit-btn::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 60%;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.4),
+                    transparent);
+
+            transform: skewX(-20deg);
+
+            animation: shine 3s infinite;
+
+        }
+
+
+        @keyframes shine {
+
+            0% {
+                left: -100%;
+            }
+
+            45% {
+                left: 140%;
+            }
+
+            100% {
+                left: 140%;
+            }
+        }
+
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .registration-card {
+
+                padding: 28px 22px;
+
+                border-radius: 20px;
+
+            }
+
+            h1 {
+
+                font-size: 25px;
+
+                letter-spacing: 2px;
+
+            }
+
+            .country-code {
+
+                width: 95px;
+
+            }
+
+        }
+
+
+        @media (max-height: 750px) {
+
+            .registration-card {
+
+                padding-top: 22px;
+                padding-bottom: 22px;
+
+            }
+
+            .form-group {
+
+                margin-bottom: 9px;
+
+            }
+
+            h1 {
+
+                margin-bottom: 15px;
+
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="registration-card">
+
+        <h1>Registration</h1>
+
+
+        <form>
+
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input type="text" placeholder="Enter your full name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Date of Birth</label>
+
+                <input type="date">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email ID</label>
+
+                <input type="email" placeholder="Enter your email ID">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input type="password" placeholder="Create your password">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Mobile Number</label>
+
+                <div class="phone-row">
+
+                    <select class="country-code">
+
+                        <option value="+91">+91</option>
+                        <option value="+93">+93</option>
+                        <option value="+61">+61</option>
+                        <option value="+55">+55</option>
+
+                    </select>
+
+                    <input class="phone-number" type="tel" placeholder="Mobile number">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Gender</label>
+
+                <div class="gender-row">
+
+                    <label class="gender-option">
+                        <input type="radio" name="gender">
+                        Male
+                    </label>
+
+                    <label class="gender-option">
+                        <input type="radio" name="gender">
+                        Female
+                    </label>
+
+                    <label class="gender-option">
+                        <input type="radio" name="gender">
+                        Other
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Country</label>
+
+                <select>
+
+                    <option value="">Select Country</option>
+                    <option>India</option>
+                    <option>Afghanistan</option>
+                    <option>Australia</option>
+                    <option>Brazil</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>City</label>
+
+                <input type="text" placeholder="Enter your city">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Address</label>
+
+                <textarea placeholder="Enter your address"></textarea>
+
+            </div>
+
+            <a href="./Aiwebsite.html">
+                <button type="button" class="submit-btn">
+                    SUBMIT
+                </button>
+            </a>
+
+        </form>
+
+    </div>
+
+
+</body>
+
+</html>

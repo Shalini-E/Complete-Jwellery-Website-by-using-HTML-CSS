@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Reset</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Quicksand", sans-serif;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(135deg,
+                    #fff7fb,
+                    #f4f9ff,
+                    #fffdf2);
+        }
+
+
+        /* =========================
+           BACKGROUND DECORATION
+        ========================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+
+        /* Cute floating emojis */
+
+        .emoji {
+            position: absolute;
+
+            font-size: 30px;
+
+            opacity: 0.55;
+
+            animation:
+                emojiFloat 6s ease-in-out infinite;
+        }
+
+        .e1 {
+            top: 12%;
+            left: 12%;
+            animation-delay: 0s;
+        }
+
+        .e2 {
+            top: 20%;
+            right: 14%;
+            animation-delay: 1s;
+        }
+
+        .e3 {
+            bottom: 18%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .e4 {
+            bottom: 12%;
+            right: 13%;
+            animation-delay: 3s;
+        }
+
+        .e5 {
+            top: 8%;
+            right: 38%;
+            animation-delay: 4s;
+        }
+
+        .e6 {
+            bottom: 8%;
+            left: 42%;
+            animation-delay: 5s;
+        }
+
+
+        @keyframes emojiFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-22px) rotate(8deg);
+            }
+        }
+
+
+        /* =========================
+           SMALL HEARTS
+        ========================= */
+
+        .heart {
+            position: absolute;
+
+            color: #ff9fba;
+
+            font-size: 20px;
+
+            animation: heartMove 5s ease-in-out infinite;
+        }
+
+        .h1 {
+            left: 25%;
+            top: 18%;
+        }
+
+        .h2 {
+            right: 26%;
+            bottom: 20%;
+            animation-delay: 2s;
+        }
+
+        .h3 {
+            right: 20%;
+            top: 38%;
+            animation-delay: 1s;
+        }
+
+
+        @keyframes heartMove {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.35);
+                opacity: 0.8;
+            }
+        }
+
+
+        /* =========================
+           CUTE CHARACTER
+        ========================= */
+
+        .girl {
+            position: absolute;
+
+            right: 7%;
+            bottom: 4%;
+
+            width: 150px;
+            height: 190px;
+
+            animation: girlFloat 4s ease-in-out infinite;
+        }
+
+
+        /* Hair */
+
+        .hair {
+            position: absolute;
+
+            width: 85px;
+            height: 95px;
+
+            background: #5d4055;
+
+            border-radius: 50% 50% 45% 45%;
+
+            left: 32px;
+            top: 5px;
+        }
+
+
+        /* Face */
+
+        .face {
+            position: absolute;
+
+            width: 65px;
+            height: 72px;
+
+            background: #ffd7b5;
+
+            border-radius: 45%;
+
+            left: 42px;
+            top: 20px;
+
+            z-index: 2;
+        }
+
+
+        /* Eyes */
+
+        .eye {
+            position: absolute;
+
+            width: 6px;
+            height: 9px;
+
+            background: #3b3040;
+
+            border-radius: 50%;
+
+            top: 43px;
+
+            z-index: 3;
+        }
+
+        .eye.left {
+            left: 58px;
+        }
+
+        .eye.right {
+            left: 85px;
+        }
+
+
+        /* Smile */
+
+        .smile {
+            position: absolute;
+
+            width: 18px;
+            height: 9px;
+
+            border-bottom: 3px solid #d86b82;
+
+            border-radius: 50%;
+
+            left: 65px;
+            top: 59px;
+
+            z-index: 3;
+        }
+
+
+        /* Body */
+
+        .body {
+            position: absolute;
+
+            width: 95px;
+            height: 75px;
+
+            left: 27px;
+            top: 88px;
+
+            border-radius: 45px 45px 20px 20px;
+
+            background:
+                linear-gradient(135deg,
+                    #ffb7cf,
+                    #cdb7ff);
+        }
+
+
+        /* Arms */
+
+        .arm {
+            position: absolute;
+
+            width: 18px;
+            height: 55px;
+
+            border-radius: 20px;
+
+            background: #ffd7b5;
+
+            top: 98px;
+
+            z-index: 4;
+        }
+
+        .arm.left {
+            left: 20px;
+            transform: rotate(25deg);
+        }
+
+        .arm.right {
+            right: 18px;
+            transform: rotate(-35deg);
+        }
+
+
+        @keyframes girlFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .card {
+
+            width: min(430px, 90%);
+
+            min-height: 390px;
+
+            padding: 45px 38px;
+
+            background: rgba(255, 255, 255, 0.88);
+
+            border-radius: 32px;
+
+            border: 2px solid rgba(255, 182, 204, 0.35);
+
+            box-shadow:
+                0 25px 70px rgba(160, 120, 170, 0.16);
+
+            position: relative;
+
+            text-align: center;
+
+            overflow: hidden;
+
+            z-index: 10;
+
+            animation: cardIn 1s ease;
+        }
+
+
+        @keyframes cardIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* Decorative corner */
+
+        .card::before {
+            content: "✦";
+
+            position: absolute;
+
+            top: 18px;
+            right: 23px;
+
+            color: #ffabc5;
+
+            font-size: 24px;
+
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(25deg) scale(1.3);
+            }
+        }
+
+
+        /* =========================
+           ANIMATION TEXT
+        ========================= */
+
+        .message-area {
+
+            position: relative;
+
+            min-height: 90px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .message {
+
+            position: absolute;
+
+            width: 100%;
+
+            color: #51465a;
+
+            font-size: 23px;
+
+            font-weight: 700;
+
+            opacity: 0;
+
+            transform: translateY(15px);
+
+            animation-fill-mode: forwards;
+        }
+
+
+        /* Oops */
+
+        .oops {
+
+            animation:
+                showOops 2s ease forwards;
+        }
+
+        @keyframes showOops {
+
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+            }
+
+            20%,
+            80% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-15px) scale(1.05);
+            }
+        }
+
+
+        /* You forgot */
+
+        .forgot-message {
+
+            animation:
+                showForgot 2s ease 2s forwards;
+        }
+
+        @keyframes showForgot {
+
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            20%,
+            80% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+        }
+
+
+        /* It's okay */
+
+        .okay-message {
+
+            animation:
+                showOkay 2s ease 4s forwards;
+        }
+
+        @keyframes showOkay {
+
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            20%,
+            80% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+        }
+
+
+        /* =========================
+           RESET CONTENT
+        ========================= */
+
+        .reset-content {
+
+            opacity: 0;
+
+            transform: translateY(25px);
+
+            animation:
+                resetAppear 1s ease 6s forwards;
+        }
+
+
+        @keyframes resetAppear {
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .reset-title {
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #51465a;
+
+            margin-bottom: 24px;
+        }
+
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        .input-box {
+
+            position: relative;
+
+            margin-bottom: 14px;
+
+            opacity: 0;
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+
+            height: 54px;
+
+            border: 2px solid #f0dce5;
+
+            border-radius: 17px;
+
+            padding: 0 18px;
+
+            outline: none;
+
+            background: #fffafd;
+
+            color: #51465a;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .input-box input::placeholder {
+            color: #b9aab4;
+        }
+
+
+        .input-box input:focus {
+
+            border-color: #d5b5ff;
+
+            box-shadow:
+                0 0 0 5px rgba(213, 181, 255, 0.15);
+        }
+
+
+        /* First input */
+
+        .input-one {
+
+            animation:
+                inputOne 0.8s ease 6.8s forwards;
+        }
+
+
+        /* Second input */
+
+        .input-two {
+
+            animation:
+                inputTwo 0.8s ease 7.7s forwards;
+        }
+
+
+        @keyframes inputOne {
+
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        @keyframes inputTwo {
+
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        /* =========================
+           SUBMIT BUTTON
+        ========================= */
+
+        .submit-btn {
+
+            width: 100%;
+
+            height: 55px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(135deg,
+                    #ff9fbd,
+                    #b99aff);
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 25px rgba(210, 160, 210, 0.25);
+
+            opacity: 0;
+
+            animation:
+                buttonAppear 0.8s ease 8.6s forwards;
+
+            transition: 0.3s;
+        }
+
+
+        @keyframes buttonAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        .submit-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 16px 30px rgba(210, 160, 210, 0.35);
+        }
+
+
+        .submit-btn:active {
+
+            transform: scale(0.97);
+        }
+
+
+        /* =========================
+           FINAL MESSAGE
+        ========================= */
+
+        .final-message {
+
+            margin-top: 16px;
+
+            font-size: 12px;
+
+            color: #a494a1;
+
+            opacity: 0;
+
+            animation:
+                finalAppear 1s ease 9.5s forwards;
+        }
+
+
+        @keyframes finalAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .card {
+
+                padding: 40px 24px;
+
+                min-height: 380px;
+            }
+
+            .girl {
+
+                transform: scale(0.65);
+
+                right: -15px;
+                bottom: -5px;
+
+                opacity: 0.55;
+            }
+
+            .emoji {
+
+                font-size: 24px;
+            }
+
+            .message {
+
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         BACKGROUND
+    ========================== -->
+
+    <div class="background">
+
+        <span class="emoji e1">🌸</span>
+        <span class="emoji e2">✨</span>
+        <span class="emoji e3">🌷</span>
+        <span class="emoji e4">💗</span>
+        <span class="emoji e5">🦋</span>
+        <span class="emoji e6">⭐</span>
+
+        <span class="heart h1">♡</span>
+        <span class="heart h2">♡</span>
+        <span class="heart h3">♡</span>
+
+
+        <!-- Cute Girl -->
+
+        <div class="girl">
+
+            <div class="hair"></div>
+
+            <div class="face"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="smile"></div>
+
+            <div class="body"></div>
+
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CARD
+    ========================== -->
+
+    <div class="card">
+
+
+        <!-- Animated Messages -->
+
+        <div class="message-area">
+
+            <div class="message oops">
+                Oops! 😳
+            </div>
+
+            <div class="message forgot-message">
+                You forgot your password
+            </div>
+
+            <div class="message okay-message">
+                It's okay, don't worry
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RESET SECTION
+        ========================== -->
+
+        <div class="reset-content">
+
+            <div class="reset-title">
+                Okay, reset your password 🔐
+            </div>
+
+
+            <!-- Confirm Password -->
+
+            <div class="input-box input-one">
+
+                <input type="password" placeholder="Confirm your password">
+
+            </div>
+
+
+            <!-- Reconfirm Password -->
+
+            <div class="input-box input-two">
+
+                <input type="password" placeholder="Reconfirm your password">
+
+            </div>
+
+
+            <!-- Submit -->
+            <a href="./AIregister.html">
+                <button class="submit-btn">
+                    Submit ✨
+                </button>
+            </a>
+
+            <!-- Final Sentence -->
+
+            <p class="final-message">
+                Almost there! 💗 Your password is ready to be updated.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
